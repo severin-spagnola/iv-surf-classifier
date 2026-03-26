@@ -1,0 +1,49 @@
+{
+  "config": {
+    "confidence_threshold": 0.52,
+    "vol_skip_rv": 0,
+    "pause_after_n_losses": 0,
+    "cooldown_days": 1,
+    "n_estimators": 200,
+    "max_depth": 6,
+    "learning_rate": 0.08,
+    "colsample_bytree": 0.8,
+    "subsample": 0.8,
+    "min_child_samples": 15
+  },
+  "strategy": {
+    "name": "IV-Surf Intraday",
+    "entry_time_et": "10:00",
+    "exit_time_et": "15:55",
+    "instrument": "MES",
+    "contracts": 1,
+    "no_overnight": true
+  },
+  "backtest": {
+    "note": "Walk-forward results show no out-of-sample edge — see README",
+    "wf_total_pnl": -3870.28,
+    "wf_win_rate": 0.488,
+    "wf_sharpe": -0.37,
+    "wf_max_drawdown": -9307.93,
+    "n_trades": 847,
+    "n_folds": 43
+  },
+  "features": [
+    "gap_pct", "gap_abs", "gap_dir",
+    "prev_day_ret", "prev_day_abs_ret", "prev_day_range",
+    "rvol_5d", "rvol_10d", "rvol_20d", "vol_of_vol_10d",
+    "dow", "is_friday", "is_monday",
+    "first_nm_ret", "first_nm_abs_ret", "vwap_dev", "or_range",
+    "first_nm_vol", "vol_acceleration", "intraday_efficiency",
+    "uvxy_ret", "uvxy_abs_ret",
+    "atm_call_iv", "atm_put_iv", "iv_skew",
+    "pc_ratio", "total_opt_vol",
+    "iv_surface_level", "iv_smile_slope", "iv_smile_curvature",
+    "iv_range", "iv_wing_asymmetry", "net_gamma_proxy",
+    "iv_velocity"
+  ],
+  "retrain": {
+    "provider": "modal",
+    "schedule": "weekly"
+  }
+}

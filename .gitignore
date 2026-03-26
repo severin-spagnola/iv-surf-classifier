@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pkl
+*.parquet
+data/
+.env
+*.egg-info/
+.modal/
